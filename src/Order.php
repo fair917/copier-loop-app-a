@@ -14,14 +14,14 @@ final class Order
         $this->lines[] = ['price' => $price, 'quantity' => $quantity];
     }
 
-    /** 割引後の合計金額（円）。1円未満は切り捨てる。 */
+    /** 割引後の合計金額（円）。明細ごとではなく、合計に割引をかけてから1円未満を切り捨てる。 */
     public function total(int $discountPercent): int
     {
-        $total = 0;
+        $subtotal = 0;
         foreach ($this->lines as $line) {
-            $total += intdiv($line['price'] * $line['quantity'] * (100 - $discountPercent), 100);
+            $subtotal += $line['price'] * $line['quantity'];
         }
 
-        return $total;
+        return intdiv($subtotal * (100 - $discountPercent), 100);
     }
 }
